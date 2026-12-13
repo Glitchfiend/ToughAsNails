@@ -6,7 +6,6 @@ package toughasnails.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -133,14 +132,14 @@ public class TemperatureGaugeBlock extends BaseEntityBlock
         int strength;
 
         if (state.getValue(INVERTED)) {
-            strength = (Mth.clamp(temperatureLevel.ordinal(), 2, 4) - 2) * 8 - 1;
+            strength = (Math.clamp(temperatureLevel.ordinal(), 2, 4) - 2) * 8 - 1;
         }
         else
         {
-            strength = 15 - Mth.clamp(temperatureLevel.ordinal(), 0, 2) * 8;
+            strength = 15 - Math.clamp(temperatureLevel.ordinal(), 0, 2) * 8;
         }
 
-        strength = Mth.clamp(strength, 0, 15);
+        strength = Math.clamp(strength, 0, 15);
         if (state.getValue(POWER) != strength) {
             level.setBlock(pos, state.setValue(POWER, strength), 3);
         }

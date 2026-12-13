@@ -14,7 +14,7 @@ public class WaterPurifierFilterSlot extends Slot
 
     public WaterPurifierFilterSlot(WaterPurifierMenu container, Container inventory, int index, int xPosition, int yPosition)
     {
-        super(inventory, index, xPosition, yPosition);
+        super(inventory, index, xPosition, yPosition, Slot.Section.FUEL);
         this.menu = container;
     }
 

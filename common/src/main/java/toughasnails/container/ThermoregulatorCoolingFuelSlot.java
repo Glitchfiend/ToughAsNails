@@ -14,7 +14,7 @@ public class ThermoregulatorCoolingFuelSlot extends Slot
 
     public ThermoregulatorCoolingFuelSlot(Container inventory, int index, int xPosition, int yPosition)
     {
-        super(inventory, index, xPosition, yPosition);
+        super(inventory, index, xPosition, yPosition, Slot.Section.FUEL);
     }
 
     @Override

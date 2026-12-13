@@ -7,7 +7,7 @@ package toughasnails.block.entity;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
@@ -140,7 +140,7 @@ public class ThermoregulatorBlockEntity extends BaseContainerBlockEntity impleme
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookup)
+    public CompoundTag getUpdateTag(HolderGetter.Provider lookup)
     {
         return this.saveCustomOnly(lookup);
     }

@@ -12,7 +12,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.entity.LivingEntity;
@@ -124,7 +123,7 @@ public class TemperatureProperty implements RangeSelectItemModelProperty
 
             // Diminish the rota over time. The clock uses 0.9, but we want slightly less wobbling
             this.rota *= 0.87;
-            this.currentValue = Mth.clamp(this.currentValue + this.rota, 0.0, 1.0);
+            this.currentValue = Math.clamp(this.currentValue + this.rota, 0.0, 1.0);
         }
 
         public float getValue()

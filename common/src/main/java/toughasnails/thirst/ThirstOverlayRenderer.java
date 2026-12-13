@@ -9,7 +9,7 @@ import glitchcore.event.client.RenderHudEvent;
 import glitchcore.util.GuiUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -89,16 +89,16 @@ public class ThirstOverlayRenderer
             }
 
             // Draw the background of each thirst droplet
-            GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, startX, startY, backgroundU, 32, 9, 9, 256, 256);
+            GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, OVERLAY, startX, startY, backgroundU, 32, 9, 9, 256, 256);
 
             // Draw a full droplet
             if (thirstLevel > dropletHalf)
             {
-                GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, startX, startY, (iconIndex + 4) * 9, 32, 9, 9, 256, 256);
+                GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, OVERLAY, startX, startY, (iconIndex + 4) * 9, 32, 9, 9, 256, 256);
             }
             else if (thirstLevel == dropletHalf) // Draw a half droplet
             {
-                GuiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, startX, startY, (iconIndex + 5) * 9, 32, 9, 9, 256, 256);
+                GuiGraphicsExtractor.blit(GuiPipeline.TEXTURED, OVERLAY, startX, startY, (iconIndex + 5) * 9, 32, 9, 9, 256, 256);
             }
         }
     }

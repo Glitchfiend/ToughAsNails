@@ -4,16 +4,12 @@
  ******************************************************************************/
 package toughasnails.init;
 
-import glitchcore.util.Environment;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import toughasnails.api.TANAPI;
 import toughasnails.api.container.TANContainerTypes;
-import toughasnails.client.gui.ThermoregulatorScreen;
-import toughasnails.client.gui.WaterPurifierScreen;
 import toughasnails.container.ThermoregulatorContainer;
 import toughasnails.container.WaterPurifierMenu;
 
@@ -25,12 +21,6 @@ public class ModContainerTypes
     {
         TANContainerTypes.WATER_PURIFIER = register(func, "water_purifier", WaterPurifierMenu::new);
         TANContainerTypes.THERMOREGULATOR = register(func, "thermoregulator", ThermoregulatorContainer::new);
-
-        if (Environment.isClient())
-        {
-            MenuScreens.register((MenuType<WaterPurifierMenu>) TANContainerTypes.WATER_PURIFIER, WaterPurifierScreen::new);
-            MenuScreens.register((MenuType<ThermoregulatorContainer>) TANContainerTypes.THERMOREGULATOR, ThermoregulatorScreen::new);
-        }
     }
 
     public static <T extends AbstractContainerMenu> MenuType<?> register(BiConsumer<Identifier, MenuType<?>> func, String name, MenuType.MenuSupplier<T> factory)

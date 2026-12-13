@@ -12,7 +12,7 @@ public class WaterPurifierResultSlot extends Slot
 {
     public WaterPurifierResultSlot(Container inventory, int index, int xPosition, int yPosition)
     {
-        super(inventory, index, xPosition, yPosition);
+        super(inventory, index, xPosition, yPosition, Slot.Section.RESULT);
     }
 
     // Prevent placing item in slot

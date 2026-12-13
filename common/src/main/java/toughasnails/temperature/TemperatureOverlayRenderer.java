@@ -10,7 +10,7 @@ import glitchcore.util.GuiUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import toughasnails.api.TANAPI;
@@ -129,12 +129,12 @@ public class TemperatureOverlayRenderer
         if (flashCounter > updateCounter)
             v += 16;
 
-        gui.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, left, top, iconIndex, v, 16, 16, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, OVERLAY, left, top, iconIndex, v, 16, 16, 256, 256);
 
         // Draw the arrow
         if (arrowDirection != null)
         {
-            gui.blit(RenderPipelines.GUI_TEXTURED, OVERLAY, left, top, arrowDirection.getU(15 - (int)(arrowCounter - updateCounter)), arrowDirection.getV(), 16, 16, 256, 256);
+            gui.blit(GuiPipeline.TEXTURED, OVERLAY, left, top, arrowDirection.getU(15 - (int)(arrowCounter - updateCounter)), arrowDirection.getV(), 16, 16, 256, 256);
         }
     }
 

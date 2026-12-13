@@ -51,14 +51,14 @@ public class ThermoregulatorContainer extends AbstractContainerMenu
         {
             for (int col = 0; col < 9; ++col)
             {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
 
         // Add hotbar slots
         for (int slot = 0; slot < 9; ++slot)
         {
-            this.addSlot(new Slot(playerInventory, slot, 8 + slot * 18, 142));
+            this.addSlot(new Slot(playerInventory, slot, 8 + slot * 18, 142, Slot.Section.HOTBAR));
         }
 
         // Add data slots

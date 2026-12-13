@@ -1,5 +1,5 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.17.13"
+    id "net.fabricmc.fabric-loom" version "1.20-SNAPSHOT"
     id "de.maxhenkel.cursegradle" version "1.5.2"
 }
 
@@ -11,7 +11,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation "com.github.glitchfiend:GlitchCore-fabric:${minecraft_version}-${glitchcore_version}"
-    implementation "com.github.glitchfiend:SereneSeasons-fabric:${minecraft_version}-${serene_seasons_version}"
+    compileOnly "com.github.glitchfiend:SereneSeasons-fabric:${serene_seasons_minecraft_version}-${serene_seasons_version}"
     implementation group: 'com.google.code.findbugs', name: 'jsr305', version: '3.0.2'
 
     // Dependencies embedded in final jar
@@ -22,18 +22,13 @@ dependencies {
 
 loom {
     accessWidenerPath = project(":Common").file("src/main/resources/${mod_id}.accesswidener")
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
-    }
     runs {
         client {
-            client()
             setConfigName("Fabric Client")
             ideConfigGenerated(true)
             runDir("run")
         }
         server {
-            server()
             setConfigName("Fabric Server")
             ideConfigGenerated(true)
             runDir("run")

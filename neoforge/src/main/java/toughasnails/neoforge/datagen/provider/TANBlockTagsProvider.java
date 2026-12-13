@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import toughasnails.api.block.TANBlocks;
-import toughasnails.core.ToughAsNails;
 import toughasnails.init.ModTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -21,7 +20,7 @@ public class TANBlockTagsProvider extends BlockTagsProvider
 {
     public TANBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider)
     {
-        super(output, lookupProvider, ToughAsNails.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @SafeVarargs

@@ -8,8 +8,8 @@ import glitchcore.util.GuiUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2f;
 import toughasnails.api.temperature.TemperatureHelper;
@@ -34,11 +34,11 @@ public class TemperatureHooksClient
         // Normal hearts
         if (heartType == Hud.HeartType.NORMAL && TemperatureHelper.isFullyHyperthermic(player))
         {
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, getOverheatedHeartSprite(isHardcore, isHalf, isBlinking), x, y, 9, 9);
+            gui.blitSprite(GuiPipeline.TEXTURED, getOverheatedHeartSprite(isHardcore, isHalf, isBlinking), x, y, 9, 9);
         }
         else
         {
-            gui.blitSprite(RenderPipelines.GUI_TEXTURED, heartType.getSprite(isHardcore, isHalf, isBlinking), x, y, 9, 9);
+            gui.blitSprite(GuiPipeline.TEXTURED, heartType.getSprite(isHardcore, isHalf, isBlinking), x, y, 9, 9);
         }
     }
 

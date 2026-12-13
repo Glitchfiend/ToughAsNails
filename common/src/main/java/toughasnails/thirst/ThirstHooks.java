@@ -45,7 +45,7 @@ public class ThirstHooks
 
         boolean naturalRegen = player.level().getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION);
 
-        if (naturalRegen && data.saturationLevel > 0.0F && player.isHurt() && data.foodLevel >= 20 && (!ModConfig.thirst.thirstPreventHealthRegen || (thirst.getHydration() > 0.0F && thirst.getThirst() >= 20)))
+        if (naturalRegen && data.saturationLevel > 0.0F && player.canHealNaturally() && data.foodLevel >= 20 && (!ModConfig.thirst.thirstPreventHealthRegen || (thirst.getHydration() > 0.0F && thirst.getThirst() >= 20)))
         {
             ++data.tickTimer;
 
@@ -54,7 +54,7 @@ public class ThirstHooks
                 // Derive the replenish amount only from hunger to cause less confusion
                 float replenishAmount = Math.min(data.saturationLevel, 6.0F);
 
-                player.heal(replenishAmount / 6.0F);
+                player.healNaturally(replenishAmount / 6.0F);
 
                 // Add exhaustion to thirst regardless of whether the thirst health regen option is enabled/disabled
                 data.addExhaustion(replenishAmount);
@@ -62,12 +62,12 @@ public class ThirstHooks
                 data.tickTimer = 0;
             }
         }
-        else if (naturalRegen && data.foodLevel >= 18 && (!ModConfig.thirst.thirstPreventHealthRegen || thirst.getThirst() >= 18) && player.isHurt())
+        else if (naturalRegen && data.foodLevel >= 18 && (!ModConfig.thirst.thirstPreventHealthRegen || thirst.getThirst() >= 18) && player.canHealNaturally())
         {
             ++data.tickTimer;
             if (data.tickTimer >= 80)
             {
-                player.heal(1.0F);
+                player.healNaturally(1.0F);
 
                 // Add exhaustion to thirst regardless of whether the thirst health regen option is enabled/disabled
                 data.addExhaustion(6.0F);

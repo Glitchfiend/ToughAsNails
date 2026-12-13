@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.Prediction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -78,7 +77,7 @@ public class RainCollectorBlock extends Block
 
     public void setWaterLevel(Level world, BlockPos pos, BlockState state, int level)
     {
-        world.setBlock(pos, state.setValue(LEVEL, Integer.valueOf(Mth.clamp(level, 0, 3))), 2);
+        world.setBlock(pos, state.setValue(LEVEL, Integer.valueOf(Math.clamp(level, 0, 3))), 2);
         world.updateNeighbourForOutputSignal(pos, this);
     }
 

@@ -15,6 +15,7 @@
     "client.MixinGui",
     "client.MixinItemStack",
     "client.MixinLocalPlayer",
+    "client.MixinMenuScreens",
     "client.MixinRangeSelectItemModelProperties"
   ],
   "injectors": {

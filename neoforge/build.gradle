@@ -1,5 +1,5 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.150'
     id "com.matthewprenger.cursegradle" version "1.4.0"
 }
 
@@ -42,7 +42,7 @@ neoForge {
 dependencies {
     compileOnly project(":Common")
     implementation 'com.github.glitchfiend:GlitchCore-neoforge:' + minecraft_version + '-' + glitchcore_version
-    implementation "com.github.glitchfiend:SereneSeasons-neoforge:${minecraft_version}-${serene_seasons_version}"
+    compileOnly "com.github.glitchfiend:SereneSeasons-neoforge:${serene_seasons_minecraft_version}-${serene_seasons_version}"
 }
 
 tasks.named("compileJava", JavaCompile) {

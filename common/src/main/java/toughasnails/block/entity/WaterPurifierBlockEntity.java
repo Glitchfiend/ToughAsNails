@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -186,7 +185,7 @@ public class WaterPurifierBlockEntity extends BaseContainerBlockEntity implement
                     blockEntity.purifyProgress = 0;
                 }
             } else if (!blockEntity.isFiltering() && blockEntity.purifyProgress > 0) {
-                blockEntity.purifyProgress = Mth.clamp(blockEntity.purifyProgress - 2, 0, blockEntity.purifyTotalTime);
+                blockEntity.purifyProgress = Math.clamp(blockEntity.purifyProgress - 2, 0, blockEntity.purifyTotalTime);
             }
         }
 

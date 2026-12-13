@@ -5,8 +5,8 @@
 package toughasnails.client.gui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,23 +30,23 @@ public class ThermoregulatorScreen extends AbstractContainerScreen<Thermoregulat
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor gui, int mouseX, int mouseY, float partialTicks)
+    public void extractContents(GuiGraphicsExtractor gui)
     {
         int leftPos = this.leftPos;
         int topPos = this.topPos;
-        gui.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        gui.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos, topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
         if (this.menu.isCooling())
         {
             int progress = this.menu.getCoolingFuelProgress();
-            gui.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + 44 + 1, topPos + 25 + 13 - progress, 176, 13 - progress, 14, progress + 1, 256, 256);
+            gui.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + 44 + 1, topPos + 25 + 13 - progress, 176, 13 - progress, 14, progress + 1, 256, 256);
         }
 
         if (this.menu.isHeating())
         {
             int progress = this.menu.getHeatingFuelProgress();
-            gui.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + 116 + 1, topPos + 25 + 13 - progress, 176, 27 - progress, 14, progress + 1, 256, 256);
+            gui.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + 116 + 1, topPos + 25 + 13 - progress, 176, 27 - progress, 14, progress + 1, 256, 256);
         }
-        super.extractContents(gui, mouseX, mouseY, partialTicks);
+        super.extractContents(gui);
     }
 }
